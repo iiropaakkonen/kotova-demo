@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kotova Oy:lle tehty työnhakuun liittyvä demo, tehnyt Iiro Pääkkönen
 
-## Getting Started
+Selaimessa kokeiltava minidemo siivousyrityksen vuoronvaihtojen kirjaamiseen. Kaikki tiedot ovat keksittyjä.
 
-First, run the development server:
+**Demo:** https://kotova-demo-puce.vercel.app (Ei vaadi tunnuksia tai sisäänkirjautumista)
+
+## Ongelma
+
+Kaksi työntekijää sopii keskenään vuorojen vaihdosta, ja työnjohtajan pitää kirjata se järjestelmään. Vaihto voi rikkoa työaikasääntöjä, päällekkäisyyksiä tai jotain, jota työntekijät eivät ole huomanneet. Järjestelmä huomaa nämä virheet ja korjaa/ilmoittaa ongelmista.
+
+## Näin kokeilet demoa.
+
+1. Siirry osoitteeseen https://kotova-demo-puce.vercel.app
+2. Klikkaa taulukosta kaksi vuoroa kahdelta eri työntekijältä.
+3. Sovellus näyttää tarkistuksen tuloksen: onnistuu, varoitus tai estetty.
+4. Vahvista vaihto. Varoituksen kohdalla vaihto vaatii kirjallisen perustelun (esim. sovittu työntekijän kanssa etukäteen).
+5. Vaihto tulee lokiin kirjattuna ja tarvittaessa perustelun kera, ja sen voi tarvittaessa perua lokista.
+6. "Nollaa demo" palauttaa alkutilan.
+
+
+## Säännöt
+
+- **Estävä virhe:** vaihto aiheuttaisi päällekkäiset vuorot samalle työntekijälle.
+- **Varoitus:** lepoaika vuorojen välillä olisi alle 11h.
+- **Varoitus:** viikkotunnit ylittäisivät työntekijän rajan.
+
+Varoituksen voi ohittaa perustelulla, joka tallentuu lokiin. Estävää virhettä ei voi ohittaa.
+
+## Käynnistys paikallisesti
+
+Vaatii Node.js:n.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Avaa `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Testit:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+```
 
-## Learn More
+## Teknologiavalinnat
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js, TypeScript ja Tailwind CSS.
+- Vercel ylläpitämään demoa.
+- Ei backendiä: esimerkkitiedot ovat tiedostossa `src/lib/spoofData.ts`, ja muutokset tallentuvat selaimen localStorageen, jonka voi nollata demosta.
+- Validointi on yksi funktio (`src/lib/validation.ts`), joka validoi kaikki vuoronvaihdon mahdolliset ongelmat.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Rajaukset
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Ei kirjautumista, ei työntekijän omaa vaihtopyyntöä eikä hyväksyntäprosessia
+- Vain yksi viikko dataa, ja viikkotunnit lasketaan sen kaikista vuoroista
+- Yön yli jatkuvia vuoroja ei tueta, usein siivouspalvelut perustuvat päivä-/iltavuorotyöhön
