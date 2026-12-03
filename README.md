@@ -4,7 +4,7 @@ Selaimessa kokeiltava minidemo siivousyrityksen vuoronvaihtojen kirjaamiseen. Ka
 
 **Demo:** https://kotova-demo-puce.vercel.app (Ei vaadi tunnuksia tai sisäänkirjautumista)
 
-## Ongelma
+## Ongelma/Tilanne
 
 Kaksi työntekijää sopii keskenään vuorojen vaihdosta, ja työnjohtajan pitää kirjata se järjestelmään. Vaihto voi rikkoa työaikasääntöjä, päällekkäisyyksiä tai jotain, jota työntekijät eivät ole huomanneet. Järjestelmä huomaa nämä virheet ja korjaa/ilmoittaa ongelmista.
 
